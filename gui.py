@@ -1,5 +1,6 @@
 import io
 import os
+import shutil
 import tkinter as tk
 from contextlib import redirect_stdout
 from vfs import format_disk, mkdir, create, write, baca_isi, delete, copy, move, daftar_isi, FOLDER_STORED
@@ -57,7 +58,14 @@ def klik_baca():
     label_isi.config(text=isi)
 
 def klik_hapus():
-    jalankan(delete, kotak_nama.get())
+    nama = kotak_nama.get()
+    jalankan(delete, nama)
+    if nama not in daftar_isi(0):
+        jalur = os.path.join(FOLDER_STORED, nama)
+        if os.path.isdir(jalur):
+            shutil.rmtree(jalur)
+        elif os.path.isfile(jalur):
+            os.remove(jalur)
 
 def klik_salin():
     jalankan(copy, kotak_nama.get(), 0, int(kotak_tujuan.get()))
