@@ -28,7 +28,7 @@ def format_disk():
         f.write(inode_byte)
     print("Disk baru berhasil di buat:", NAMA_FILE)
 
-format_disk()
+# format_disk()
 def cari_inode_kosong():
     with open(NAMA_FILE, "rb") as f:
         f.seek(AWAL_TABEL_INODE)
@@ -320,7 +320,7 @@ def move(nama, induk_asal, induk_tujuan):
     print("Dipindahkan:", nama)
 def pastikan_folder_stored():
     os.makedirs(FOLDER_STORED, exist_ok=True)
-    
+
 # format_disk()
 # mkdir("dokumen")
 # mkdir("foto")
