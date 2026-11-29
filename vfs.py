@@ -6,7 +6,7 @@ UKURAN_INODE = 128             # satu inode berukuran 64 byte
 MAX_INODE = 100                # jumlah inode yang di sediakan
 AWAL_TABEL_INODE = 512         # tabel inode mulai dari byte 512
 AWAL_DATA = 13312              # Area Data mulai di byte 6912, setelah superblock dan 100 inode
-
+FOLDER_STORED = r"C:\Users\User\Desktop\VFS_STORED"
 def format_disk():
     # "wb" = buka file untuk di tulis (file lama akan di timpa)
     with open(NAMA_FILE, "wb") as f:
@@ -318,6 +318,9 @@ def move(nama, induk_asal, induk_tujuan):
         f.seek(AWAL_TABEL_INODE + nomor * UKURAN_INODE)
         f.write(inode_byte)
     print("Dipindahkan:", nama)
+def pastikan_folder_stored():
+    os.makedirs(FOLDER_STORED, exist_ok=True)
+    
 # format_disk()
 # mkdir("dokumen")
 # mkdir("foto")

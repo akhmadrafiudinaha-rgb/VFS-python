@@ -1,7 +1,8 @@
 import io
+import os
 import tkinter as tk
 from contextlib import redirect_stdout
-from vfs import format_disk, mkdir, create, write, baca_isi, delete, copy, move, daftar_isi
+from vfs import format_disk, mkdir, create, write, baca_isi, delete, copy, move, daftar_isi, FOLDER_STORED
 
 WARNA_LATAR = "#eef3f8"
 WARNA_HIAS = "#2c3e50"
@@ -62,6 +63,11 @@ def klik_lihat():
     kotak_daftar.delete(0, tk.END)
     for nama in daftar_isi(0):
         kotak_daftar.insert(tk.END, nama)
+
+def pastikan_folder_stored():
+    os.makedirs(FOLDER_STORED, exist_ok=True)
+
+pastikan_folder_stored()
 
 jendela = tk.Tk()
 jendela.title("Virtual File System")
