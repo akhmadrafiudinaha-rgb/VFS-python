@@ -2,10 +2,10 @@ UKURAN_DISK = 10 * 1024 * 1024 # ukuran disk: 10 MB (dalam byte)
 UKURAN_BLOK = 512              # ukuran satu blok: 512 byte
 NAMA_FILE = "disk.vfs"         # nama file disk 
 MAGIC = b"VFS1"                # tanda pengenal bahwa ini disk VFS
-UKURAN_INODE = 64              # satu inode berukuran 64 byte
+UKURAN_INODE = 128             # satu inode berukuran 64 byte
 MAX_INODE = 100                # jumlah inode yang di sediakan
 AWAL_TABEL_INODE = 512         # tabel inode mulai dari byte 512
-AWAL_DATA = 6912               # Area Data mulai di byte 6912, setelah superblock dan 100 inode
+AWAL_DATA = 13312              # Area Data mulai di byte 6912, setelah superblock dan 100 inode
 
 def format_disk():
     # "wb" = buka file untuk di tulis (file lama akan di timpa)
