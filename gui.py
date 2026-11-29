@@ -81,7 +81,21 @@ def klik_lihat():
 def pastikan_folder_stored():
     os.makedirs(FOLDER_STORED, exist_ok=True)
 
+def sinkron_dari_stored():
+    sudah_ada = daftar_isi(0)
+    for nama in os.listdir(FOLDER_STORED):
+        if nama in sudah_ada:
+            continue
+        jalur = os.path.join(FOLDER_STORED, nama)
+        if os.path.isdir(jalur):
+            mkdir(nama)
+        elif os.path.isfile(jalur):
+            create(nama)
+            with open(jalur, "r", encoding="utf-8", errors="ignore") as f:
+                write(nama, f.read())
+
 pastikan_folder_stored()
+sinkron_dari_stored()
 
 jendela = tk.Tk()
 jendela.title("Virtual File System")
