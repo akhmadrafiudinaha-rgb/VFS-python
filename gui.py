@@ -82,8 +82,9 @@ def pastikan_folder_stored():
     os.makedirs(FOLDER_STORED, exist_ok=True)
 
 def sinkron_dari_stored():
+    ada_di_stored = os.listdir(FOLDER_STORED)
     sudah_ada = daftar_isi(0)
-    for nama in os.listdir(FOLDER_STORED):
+    for nama in ada_di_stored:
         if nama in sudah_ada:
             continue
         jalur = os.path.join(FOLDER_STORED, nama)
@@ -93,7 +94,10 @@ def sinkron_dari_stored():
             create(nama)
             with open(jalur, "r", encoding="utf-8", errors="ignore") as f:
                 write(nama, f.read())
-
+    for nama in daftar_isi(0):
+        if nama not in ada_di_stored:
+            delete(nama)
+            
 pastikan_folder_stored()
 sinkron_dari_stored()
 
