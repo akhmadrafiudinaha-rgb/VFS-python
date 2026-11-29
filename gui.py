@@ -1,6 +1,7 @@
 import io
 import os
 import shutil
+from datetime import datetime
 import tkinter as tk
 from contextlib import redirect_stdout
 from vfs import format_disk, mkdir, create, write, baca_isi, delete, copy, move, daftar_isi, FOLDER_STORED
@@ -76,7 +77,7 @@ def klik_pindah():
 def klik_lihat():
     kotak_daftar.delete(0, tk.END)
     for nama in daftar_isi(0):
-        kotak_daftar.insert(tk.END, nama)
+        kotak_daftar.insert(tk.END, f"{nama}    {tanggal_ubah(nama)}")
 
 def pastikan_folder_stored():
     os.makedirs(FOLDER_STORED, exist_ok=True)
@@ -97,7 +98,14 @@ def sinkron_dari_stored():
     for nama in daftar_isi(0):
         if nama not in ada_di_stored:
             delete(nama)
-            
+
+def tanggal_ubah(nama):
+    jalur = os.path.join(FOLDER_STORED, nama)
+    if not os.path.exists(jalur):
+        return "-"
+    waktu = os.path.getmtime(jalur)
+    return datetime.fromtimestamp(waktu).strftime("%d-%m-%Y %H:%M")
+
 pastikan_folder_stored()
 sinkron_dari_stored()
 
