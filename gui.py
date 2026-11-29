@@ -39,12 +39,18 @@ def klik_format():
 
 def klik_mkdir():
     jalankan(mkdir, kotak_nama.get())
+    os.makedirs(os.path.join(FOLDER_STORED, kotak_nama.get()), exist_ok=True)
 
 def klik_create():
     jalankan(create, kotak_nama.get())
+    open(os.path.join(FOLDER_STORED, kotak_nama.get()), "a").close()
 
 def klik_tulis():
     jalankan(write, kotak_nama.get(), kotak_isi.get())
+    jalur = os.path.join(FOLDER_STORED, kotak_nama.get())
+    if os.path.exists(jalur):
+        with open(jalur, "w", encoding="utf-8") as f:
+            f.write(kotak_isi.get())
 
 def klik_baca():
     isi = baca_isi(kotak_nama.get())
